@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICS Calendar</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="stylesheet" type="text/css" href="index.css">
+    <script type="module" src="index.js"></script>
+</head>
+
+<body>
+    <div id="container">
+        <div id="controls">
+            <button id="source-add">Add</button>
+            <input id="source-input" type="url" size="20">
+            <ul id="source-list"></ul>
+        </div>
+
+        <div id="calendar"></div>
+
+        <div id="share">
+            <button id="share-button" class="tooltip">Share <span class="tooltiptext">Copied</span> </button>
+            <p>Output:</p>
+            <p id="share-output" class="link-display"></p>
+        </div>
+    </div>
+</body>
+
+</html>

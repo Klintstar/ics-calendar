@@ -1,0 +1,66 @@
+body {
+  margin: 40px 10px;
+  padding: 0;
+  font-family: Arial, Helvetica Neue, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+#container {
+  display: flex;
+  justify-content: center;
+  gap: 20px 20px;
+}
+
+#source-list {
+  padding-left: 0;
+  list-style-type: none;
+}
+
+.link-display {
+  width: 150px;
+  overflow-x: scroll;
+}
+
+#calendar {
+  max-width: 900px;
+  flex: 3;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* https://www.w3schools.com/css/css_tooltip.asp */
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltiptext {
+  visibility: hidden;
+  width: 130px;
+  bottom: 150%;
+  left: 65%;
+  margin-left: -65px;
+  background-color: #0F6CBD;
+  color: #ffffff;
+  text-align: center;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+}
+
+
+@media (max-aspect-ratio: 1/1) {
+  #container {
+    flex-direction: column;
+  }
+
+  #controls {
+    order: 1;
+  }
+
+  #share {
+    border-bottom: 2px solid #A9A9A9;
+  }
+}
