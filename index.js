@@ -1,7 +1,6 @@
 import { Calendar } from 'fullcalendar'
 import dayGridPlugin from 'fullcalendar/daygrid'
 import timeGridPlugin from 'fullcalendar/timegrid';
-import listPlugin from 'fullcalendar/list';
 import themePlugin from 'fullcalendar/themes/forma'
 import iCalendarPlugin from '@fullcalendar/icalendar'
 
@@ -96,6 +95,13 @@ function decodeSources() {
 const calendarEl = document.getElementById("calendar");
 
 function drawCalendar() {
+  let contentHeight = undefined;
+  let initialView = "timeGridWeek";
+  if ((window.innerWidth / window.innerHeight) <= 0.65) {
+    contentHeight = "75vh";
+    initialView = "dayGridDay";
+  }
+
   let events = []
   for (let source of getSources()) {
     if (localStorage.getItem(source) === "on") {
@@ -107,16 +113,17 @@ function drawCalendar() {
   }
 
   const calendar = new Calendar(calendarEl, {
-    plugins: [themePlugin, dayGridPlugin, timeGridPlugin, listPlugin, iCalendarPlugin],
-    initialView: 'timeGridWeek',
+    plugins: [themePlugin, dayGridPlugin, timeGridPlugin, iCalendarPlugin],
+    initialView: initialView,
     firstDay: 1,
     headerToolbar: {
       left: 'prev,next today',
       center: 'title',
-      right: 'dayGridMonth,timeGridWeek,listWeek'
+      right: 'dayGridMonth,timeGridWeek,dayGridDay'
     },
     nowIndicator: true,
     slotDuration: '01:00:00',
+    contentHeight: contentHeight,
     eventSources: events
   })
 

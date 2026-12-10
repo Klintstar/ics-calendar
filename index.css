@@ -50,8 +50,18 @@ button {
   z-index: 1;
 }
 
+/* makes event text wrap. i have questions to whoever came up with these class names */
+.fc-forma-TZ4.fc-forma-pKG.fc-forma-OLq.fc-forma-2rx.fc-forma-vQz.fc-WE {
+  /*mobile*/
+  white-space: normal;
+}
 
-@media (max-aspect-ratio: 1/1) {
+.fc-forma-TZ4.fc-forma-pKG.fc-forma-OLq.fc-forma-Jhn.fc-forma-a3B.fc-WE {
+  /*desktop*/
+  white-space: normal;
+}
+
+@media (max-aspect-ratio: 10/7) {
   #container {
     flex-direction: column;
   }
@@ -61,6 +71,8 @@ button {
   }
 
   #share {
+    padding-top: 20px;
+    border-top: 2px solid #A9A9A9;
     border-bottom: 2px solid #A9A9A9;
   }
 }
